@@ -1,6 +1,6 @@
-# Tecnologías de Sweetly
+# Tecnologías de Glasé
 
-El código se mantiene en un proyecto aparte (`Sweetly`), fuera de este repositorio de documentación. Frontend y backend son proyectos separados que se comunican solo por la API REST documentada con OpenAPI.
+El código se mantiene en un proyecto aparte (`glase`), fuera de este repositorio de documentación. Frontend y backend son proyectos separados que se comunican solo por la API REST documentada con OpenAPI.
 
 | Elemento | Tecnología seleccionada | Responsabilidad y motivo |
 |---|---|---|
@@ -25,7 +25,7 @@ El código se mantiene en un proyecto aparte (`Sweetly`), fuera de este reposito
 Ambos proyectos se organizan **por módulo** (lo que hace el negocio) y, dentro de cada módulo del backend, **por capas de Clean Architecture**.
 
 ```text
-sweetly/
+glase/
 ├── docker-compose.yml               PostgreSQL local
 ├── backend/
 │   ├── prisma/schema.prisma         Modelo de datos
@@ -83,31 +83,31 @@ sweetly/
 
 | Servicio | Uso | Condición operativa |
 |---|---|---|
-| **Azure Static Web Apps** | Publica la exportación estática de Next.js en `app.sweetly.pe`. | CDN y certificado administrados. |
-| **Azure Container Apps** | Ejecuta la imagen Docker de la API en `api.sweetly.pe`. | Sin estado; escala por réplicas; secretos en la configuración; comprobación de salud en `/health`. |
+| **Azure Static Web Apps** | Publica la exportación estática de Next.js en `app.glase.pe`. | CDN y certificado administrados. |
+| **Azure Container Apps** | Ejecuta la imagen Docker de la API en `api.glase.pe`. | Sin estado; escala por réplicas; secretos en la configuración; comprobación de salud en `/health`. |
 | **Azure Database for PostgreSQL (servidor flexible)** | Datos de negocio y sesiones. | Copias automáticas con recuperación a un punto en el tiempo (PITR, retención de 7 a 35 días), red protegida y rol de aplicación limitado. |
 | **Cloudflare R2** | Fotografías de productos. | Claves por negocio; acceso autorizado desde la API. En desarrollo se usa una carpeta local. |
 | **UptimeRobot** | Monitoreo externo. | Consulta `/health` cada minuto y calcula el porcentaje mensual de disponibilidad (AC02). |
 | **GitHub Actions** | Integración continua. | Compila y ejecuta las pruebas en cada cambio. |
 
-Interfaz y API comparten el dominio `sweetly.pe`: la cookie de sesión es del mismo sitio y CORS solo admite `app.sweetly.pe`. No se añaden Redis, PgBouncer ni réplica de lectura inicialmente; se mide antes.
+Interfaz y API comparten el dominio `glase.pe`: la cookie de sesión es del mismo sitio y CORS solo admite `app.glase.pe`. No se añaden Redis, PgBouncer ni réplica de lectura inicialmente; se mide antes.
 
 ## Ejecución local
 
 ```bash
-cd Sweetly
+cd glase
 docker compose up -d
 ```
 
 ```bash
-cd Sweetly/backend
+cd glase/backend
 npm install
 npm run db:setup
 npm run dev
 ```
 
 ```bash
-cd Sweetly/frontend
+cd glase/frontend
 npm install
 npm run dev
 ```
@@ -125,7 +125,7 @@ Para abrirlo en el celular: conecta el teléfono a la misma red Wi-Fi, abre `htt
 ## Pruebas
 
 ```bash
-cd Sweetly/backend
+cd glase/backend
 npm test
 ```
 

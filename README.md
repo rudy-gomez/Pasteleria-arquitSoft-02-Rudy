@@ -1,4 +1,4 @@
-# Sweetly · Gestión inteligente para pastelerías
+# Glasé · Gestión inteligente para pastelerías
 
 **Autor:** Rudy Gomez Bellido · **Curso:** Arquitectura de Software
 
@@ -75,8 +75,8 @@ Pasteleria-arquitSoft-02-Rudy/
 
 | Parte | Servicio | Dirección prevista |
 |---|---|---|
-| Interfaz web y PWA | Azure Static Web Apps | `app.sweetly.pe` |
-| API REST | Azure Container Apps (Docker) | `api.sweetly.pe` |
+| Interfaz web y PWA | Azure Static Web Apps | `app.glase.pe` |
+| API REST | Azure Container Apps (Docker) | `api.glase.pe` |
 | Base de datos | Azure Database for PostgreSQL (flexible) | Red privada |
 | Fotografías | Cloudflare R2 | Acceso autorizado desde la API |
 | Monitoreo | UptimeRobot sobre `/health` | — |
@@ -102,4 +102,4 @@ Detalle técnico y ejecución local en [tecnologia/README.md](tecnologia/README.
 - Repetir una confirmación no duplica la venta.
 - Se requiere conexión para confirmar operaciones.
 
-**Estado (Sprint 01):** Plataforma, Acceso, Catálogo e Inventario se implementan en un proyecto de código aparte (`Sweetly`); Ventas, Caja y Reportes en los siguientes sprints.
+**Estado (Sprint 01):** Plataforma, Acceso, Catálogo e Inventario se implementan en un proyecto de código aparte (`glase`); Ventas, Caja y Reportes en los siguientes sprints.

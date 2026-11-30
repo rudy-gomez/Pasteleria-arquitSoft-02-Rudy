@@ -10,7 +10,7 @@
 
 ## 2. Estructura de carpetas
 
-**Un solo proyecto:** `Sweetly` (repositorio de código aparte) contiene `frontend/` (interfaz web y PWA) y `backend/` (API REST, Prisma y migraciones).
+**Un solo proyecto:** `glase` (repositorio de código aparte) contiene `frontend/` (interfaz web y PWA) y `backend/` (API REST, Prisma y migraciones).
 
 **Detalle del módulo Ventas dentro de ese backend:**
 
